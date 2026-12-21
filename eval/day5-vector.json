@@ -1,0 +1,162 @@
+{
+  "retriever": "vector",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "top_k": 3,
+  "total_count": 12,
+  "answerable_count": 9,
+  "hit_count": 9,
+  "hit_at_3": 1.0,
+  "missed_ids": [],
+  "cases": [
+    {
+      "id": "D3-01",
+      "question": "出差后多久要报销？",
+      "expected_ids": [
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D3-02",
+      "question": "公司餐补每天多少？",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "travel-policy-01"
+      ],
+      "hit_at_3": null
+    },
+    {
+      "id": "D3-03",
+      "question": "入职满一年有几天年假？",
+      "expected_ids": [
+        "leave-policy-01"
+      ],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D3-04",
+      "question": "一线城市出差住宿每晚最高多少元？",
+      "expected_ids": [
+        "travel-policy-03"
+      ],
+      "retrieved_ids": [
+        "travel-policy-03",
+        "travel-policy-01",
+        "travel-policy-02"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D3-05",
+      "question": "公司每月几号发工资？",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "travel-policy-01",
+        "leave-policy-03"
+      ],
+      "hit_at_3": null
+    },
+    {
+      "id": "D5-06",
+      "question": "OA 里的休假申请要谁点通过？",
+      "expected_ids": [
+        "leave-policy-02"
+      ],
+      "retrieved_ids": [
+        "leave-policy-02",
+        "leave-policy-03",
+        "travel-policy-01"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-07",
+      "question": "这个月身体不舒服已经请了四天，需要给谁报备？",
+      "expected_ids": [
+        "leave-policy-03"
+      ],
+      "retrieved_ids": [
+        "leave-policy-03",
+        "travel-policy-01",
+        "leave-policy-02"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-08",
+      "question": "单程飞五个小时可以坐什么舱位？",
+      "expected_ids": [
+        "travel-policy-02"
+      ],
+      "retrieved_ids": [
+        "travel-policy-02",
+        "leave-policy-01",
+        "travel-policy-01"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-09",
+      "question": "非一线城市出差住一晚最多报多少？",
+      "expected_ids": [
+        "travel-policy-03"
+      ],
+      "retrieved_ids": [
+        "travel-policy-03",
+        "travel-policy-01",
+        "leave-policy-01"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-10",
+      "question": "公务出行结束后，费用申请的截止时间是多久？",
+      "expected_ids": [
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "leave-policy-02",
+        "travel-policy-02"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-11",
+      "question": "带薪年休假最多有多少天？",
+      "expected_ids": [
+        "leave-policy-01"
+      ],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ],
+      "hit_at_3": true
+    },
+    {
+      "id": "D5-12",
+      "question": "公司每周允许远程办公几天？",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "leave-policy-02",
+        "travel-policy-02"
+      ],
+      "hit_at_3": null
+    }
+  ]
+}
