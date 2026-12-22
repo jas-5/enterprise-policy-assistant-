@@ -25,7 +25,7 @@ def build_bm25_retriever():
         scores = index.get_scores(query_tokens)
         query_terms = set(query_tokens)
 
-        # 只保留至少有一个共用词的条款，再按 BM25 分数排序。
+        # 只保留至少有一个共用词的条款，再按 BM25 分数排序。过滤功能
         matched = [
             position
             for position, tokens in enumerate(corpus)

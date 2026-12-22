@@ -6,6 +6,7 @@ from pydantic import BaseModel, TypeAdapter
 
 from search import EMBEDDING_MODEL, build_store
 from bm25_search import build_bm25_retriever
+from hybrid_search import build_hybrid_retriever
 
 TOP_K = 3
 DEFAULT_DATASET = Path(__file__).with_name("eval") / "cases.json"
@@ -48,7 +49,7 @@ def main():
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET, help="题集 JSON 文件")
     parser.add_argument(
     "--retriever",
-    choices=["vector", "bm25"],
+    choices=["vector", "bm25", "hybrid"],
     default="vector",
     help="检索方式"
 )
@@ -60,32 +61,49 @@ def main():
         parser.error("题集里有重复的题目 ID。")
 
         # 根据用户传入的参数选择检索方式
+        # 第一种：向量检索
     if args.retriever == "vector":
 
-        # 建立向量索引
         store = build_store()
 
         def retrieve_ids(question):
-            # 使用向量检索找到最相关的条款
-            docs = store.similarity_search(question, k=TOP_K)
+            docs = store.similarity_search(
+                question, k=TOP_K
+            )
 
-            # 提取条款编号
-            return [doc.metadata["chunk_id"] for doc in docs]
+            return [
+                doc.metadata["chunk_id"]
+                for doc in docs
+            ]
 
-    else:
-        # 建立 BM25 索引，获得检索函数
+    # 第二种：BM25 关键词检索
+    elif args.retriever == "bm25":
+
         bm25_retrieve = build_bm25_retriever()
 
         def retrieve_ids(question):
-            # 使用 BM25 检索，返回条款编号
-            return bm25_retrieve(question, k=TOP_K)
+            return bm25_retrieve(
+                question, k=TOP_K
+            )
+
+    # 第三种：混合检索
+    elif args.retriever == "hybrid":
+
+        hybrid_retrieve = build_hybrid_retriever()
+
+        def retrieve_ids(question):
+            return hybrid_retrieve(
+                question, k=TOP_K
+            )
 
     result = {
         "retriever": args.retriever,
         "embedding_model": EMBEDDING_MODEL if args.retriever == "vector" else None,
+        "rrf_c": 60 if args.retriever == "hybrid" else None,
         "top_k": TOP_K,
         **evaluate(cases, retrieve_ids),
     }
+
     labels = {None: "无预期证据", True: "命中", False: "漏检"}
     for row in result["cases"]:
         state = labels[row["hit_at_3"]]
