@@ -1,0 +1,104 @@
+[
+  {
+    "id": "D9-01",
+    "original": "这个月身体不舒服已经请了四天，需要给谁报备？",
+    "rewritten": "本月累计请病假四天，询问向谁报备？",
+    "expected_id": "leave-policy-03",
+    "before": {
+      "Vector": [
+        "leave-policy-03",
+        "travel-policy-01",
+        "leave-policy-02"
+      ],
+      "BM25": [],
+      "Hybrid": [
+        "leave-policy-03",
+        "travel-policy-01",
+        "leave-policy-02"
+      ]
+    },
+    "after": {
+      "Vector": [
+        "leave-policy-03",
+        "leave-policy-02",
+        "travel-policy-01"
+      ],
+      "BM25": [
+        "leave-policy-03"
+      ],
+      "Hybrid": [
+        "leave-policy-03",
+        "leave-policy-02",
+        "travel-policy-01"
+      ]
+    }
+  },
+  {
+    "id": "D9-02",
+    "original": "出门办事回来最晚几天可以报账？",
+    "rewritten": "出差结束后报销申请的最晚提交期限？",
+    "expected_id": "travel-policy-01",
+    "before": {
+      "Vector": [
+        "travel-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ],
+      "BM25": [],
+      "Hybrid": [
+        "travel-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ]
+    },
+    "after": {
+      "Vector": [
+        "travel-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "BM25": [
+        "travel-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ],
+      "Hybrid": [
+        "travel-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ]
+    }
+  },
+  {
+    "id": "D9-03",
+    "original": "我每个月能领多少饭补？",
+    "rewritten": "每个月餐补金额？",
+    "expected_id": null,
+    "before": {
+      "Vector": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "leave-policy-03"
+      ],
+      "BM25": [],
+      "Hybrid": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "leave-policy-03"
+      ]
+    },
+    "after": {
+      "Vector": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "leave-policy-03"
+      ],
+      "BM25": [],
+      "Hybrid": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "leave-policy-03"
+      ]
+    }
+  }
+]
