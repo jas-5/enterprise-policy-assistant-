@@ -1,0 +1,364 @@
+{
+  "retriever": "hybrid",
+  "top_k": 3,
+  "chunk_count": 30,
+  "cases": [
+    {
+      "id": "D3-01",
+      "question": "出差后多久要报销？",
+      "expected_ids": [
+        "travel-policy-01"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-01",
+        "leave-policy-03",
+        "leave-policy-02"
+      ],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "office-policy-04",
+        "transport-allowance-04"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-01"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D3-02",
+      "question": "公司餐补每天多少？",
+      "expected_ids": [],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-01",
+        "travel-policy-03",
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "transport-allowance-01",
+        "transport-allowance-03",
+        "transport-allowance-02"
+      ],
+      "hit_at_3": null
+    },
+    {
+      "id": "D3-03",
+      "question": "入职满一年有几天年假？",
+      "expected_ids": [
+        "leave-policy-01"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "leave-policy-01"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D3-04",
+      "question": "一线城市出差住宿每晚最高多少元？",
+      "expected_ids": [
+        "travel-policy-03"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-03",
+        "travel-policy-01",
+        "travel-policy-02"
+      ],
+      "retrieved_ids": [
+        "travel-policy-03",
+        "transport-allowance-01",
+        "transport-allowance-03"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-03"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D3-05",
+      "question": "公司每月几号发工资？",
+      "expected_ids": [],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-01",
+        "travel-policy-01",
+        "leave-policy-03"
+      ],
+      "retrieved_ids": [
+        "office-policy-03",
+        "leave-policy-01",
+        "office-policy-01"
+      ],
+      "hit_at_3": null
+    },
+    {
+      "id": "D5-06",
+      "question": "OA 里的休假申请要谁点通过？",
+      "expected_ids": [
+        "leave-policy-02"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-02",
+        "leave-policy-03",
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "leave-policy-02",
+        "leave-policy-03",
+        "office-policy-02"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "leave-policy-02"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-07",
+      "question": "这个月身体不舒服已经请了四天，需要给谁报备？",
+      "expected_ids": [
+        "leave-policy-03"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-03",
+        "travel-policy-01",
+        "leave-policy-02"
+      ],
+      "retrieved_ids": [
+        "office-policy-04",
+        "leave-policy-03",
+        "city-grade-04"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "leave-policy-03"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-08",
+      "question": "单程飞五个小时可以坐什么舱位？",
+      "expected_ids": [
+        "travel-policy-02"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-02",
+        "leave-policy-01",
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "travel-policy-02",
+        "employee-grade-01",
+        "office-policy-02"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-02"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-09",
+      "question": "非一线城市出差住一晚最多报多少？",
+      "expected_ids": [
+        "travel-policy-03"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-03",
+        "travel-policy-01",
+        "leave-policy-01"
+      ],
+      "retrieved_ids": [
+        "travel-policy-03",
+        "city-grade-01",
+        "travel-policy-01"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-03"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-10",
+      "question": "公务出行结束后，费用申请的截止时间是多久？",
+      "expected_ids": [
+        "travel-policy-01"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-01",
+        "travel-policy-02",
+        "leave-policy-02"
+      ],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "office-policy-04",
+        "leave-policy-02"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-01"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-11",
+      "question": "带薪年休假最多有多少天？",
+      "expected_ids": [
+        "leave-policy-01"
+      ],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "leave-policy-01",
+        "leave-policy-03",
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "leave-policy-03",
+        "travel-policy-01"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "leave-policy-01"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D5-12",
+      "question": "公司每周允许远程办公几天？",
+      "expected_ids": [],
+      "baseline": "day7-hybrid",
+      "previous_ids": [
+        "travel-policy-01",
+        "leave-policy-02",
+        "travel-policy-02"
+      ],
+      "retrieved_ids": [
+        "office-policy-04",
+        "city-grade-04",
+        "office-policy-05"
+      ],
+      "hit_at_3": null
+    },
+    {
+      "id": "D10-01",
+      "question": "单程飞行5小时可以坐什么舱位？一线城市住宿每晚标准是多少？",
+      "expected_ids": [
+        "travel-policy-02",
+        "travel-policy-03"
+      ],
+      "baseline": "day10-multi",
+      "previous_ids": [
+        "travel-policy-02",
+        "travel-policy-03",
+        "travel-policy-01"
+      ],
+      "retrieved_ids": [
+        "travel-policy-02",
+        "travel-policy-03",
+        "approval-policy-04"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-02",
+        "travel-policy-03"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D10-02",
+      "question": "入职满一年有几天年假？请假要提前多久申请？",
+      "expected_ids": [
+        "leave-policy-01",
+        "leave-policy-02"
+      ],
+      "baseline": "day10-multi",
+      "previous_ids": [
+        "leave-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "retrieved_ids": [
+        "leave-policy-01",
+        "leave-policy-02",
+        "leave-policy-03"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "leave-policy-01",
+        "leave-policy-02"
+      ],
+      "missing_ids": []
+    },
+    {
+      "id": "D10-03",
+      "question": "出差结束后几天内要报销？其他城市住宿每晚标准是多少？",
+      "expected_ids": [
+        "travel-policy-01",
+        "travel-policy-03"
+      ],
+      "baseline": "day10-multi",
+      "previous_ids": [
+        "travel-policy-01",
+        "travel-policy-03",
+        "leave-policy-03"
+      ],
+      "retrieved_ids": [
+        "travel-policy-01",
+        "travel-policy-03",
+        "transport-allowance-04"
+      ],
+      "hit_at_3": true,
+      "recall_at_3": 1.0,
+      "complete_hit_at_3": true,
+      "matched_ids": [
+        "travel-policy-01",
+        "travel-policy-03"
+      ],
+      "missing_ids": []
+    }
+  ]
+}

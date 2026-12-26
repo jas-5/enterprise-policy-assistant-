@@ -1,0 +1,966 @@
+{
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "chunk_count": 30,
+  "groups": {
+    "hybrid_k3": {
+      "summary": {
+        "total_count": 12,
+        "answerable_count": 10,
+        "hit_count": 10,
+        "average_recall": 0.75,
+        "complete_count": 6
+      },
+      "by_category": {
+        "contrast": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "independent": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "multi_hop": {
+          "total_count": 4,
+          "answerable_count": 4,
+          "hit_count": 4,
+          "average_recall": 0.375,
+          "complete_count": 0
+        },
+        "single": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "unanswerable": {
+          "total_count": 2,
+          "answerable_count": 0,
+          "hit_count": 0,
+          "average_recall": null,
+          "complete_count": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "D11-01",
+          "question": "P6 员工的出差等级是什么？",
+          "expected_ids": [
+            "employee-grade-02"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "employee-grade-02",
+            "employee-grade-03",
+            "employee-grade-01"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "employee-grade-02"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-02",
+          "question": "市内交通补贴包含高铁费用吗？",
+          "expected_ids": [
+            "transport-allowance-05"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "transport-allowance-05",
+            "approval-policy-02",
+            "approval-policy-03"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "transport-allowance-05"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-03",
+          "question": "入职满一年有几天年假？请病假要提供什么证明？",
+          "expected_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "leave-policy-03",
+            "leave-policy-01",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-04",
+          "question": "出差结束后多久要报销？提交超标差旅费用审批需要哪些材料？",
+          "expected_ids": [
+            "travel-policy-01",
+            "approval-policy-05"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "approval-policy-05",
+            "travel-policy-01",
+            "office-policy-05"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "approval-policy-05",
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-05",
+          "question": "P6 员工去上海出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "employee-grade-02"
+          ],
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "complete_hit": false,
+          "matched_ids": [
+            "employee-grade-02",
+            "transport-allowance-02"
+          ],
+          "missing_ids": [
+            "city-grade-01"
+          ]
+        },
+        {
+          "id": "D11-06",
+          "question": "P5 员工去长沙出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-01",
+            "city-grade-02",
+            "transport-allowance-03"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "employee-grade-01"
+          ],
+          "hit": true,
+          "recall": 0.3333333333333333,
+          "complete_hit": false,
+          "matched_ids": [
+            "employee-grade-01"
+          ],
+          "missing_ids": [
+            "city-grade-02",
+            "transport-allowance-03"
+          ]
+        },
+        {
+          "id": "D11-07",
+          "question": "我是 P6 员工，去上海出差，一天市内交通费花了 130 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02",
+            "approval-policy-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02"
+          ],
+          "hit": true,
+          "recall": 0.25,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-02"
+          ],
+          "missing_ids": [
+            "city-grade-01",
+            "employee-grade-02",
+            "transport-allowance-02"
+          ]
+        },
+        {
+          "id": "D11-08",
+          "question": "P7 员工去成都出差，某天市内交通费为 140 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-03",
+            "city-grade-02",
+            "transport-allowance-01",
+            "approval-policy-01"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02"
+          ],
+          "hit": true,
+          "recall": 0.25,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-01"
+          ],
+          "missing_ids": [
+            "city-grade-02",
+            "employee-grade-03",
+            "transport-allowance-01"
+          ]
+        },
+        {
+          "id": "D11-09",
+          "question": "出差结束后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "travel-policy-01"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "travel-policy-01",
+            "office-policy-04",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-10",
+          "question": "购买办公用品后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "office-policy-04"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "office-policy-04",
+            "travel-policy-01",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "office-policy-04"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-11",
+          "question": "公司给员工的每日餐补是多少元？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "office-policy-03",
+            "approval-policy-04",
+            "office-policy-01"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-12",
+          "question": "公司每个月几号发放工资？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "leave-policy-01",
+            "transport-allowance-04",
+            "office-policy-03"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        }
+      ]
+    },
+    "hybrid_k6_first3": {
+      "summary": {
+        "total_count": 12,
+        "answerable_count": 10,
+        "hit_count": 10,
+        "average_recall": 0.7166666666666667,
+        "complete_count": 6
+      },
+      "by_category": {
+        "contrast": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "independent": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "multi_hop": {
+          "total_count": 4,
+          "answerable_count": 4,
+          "hit_count": 4,
+          "average_recall": 0.29166666666666663,
+          "complete_count": 0
+        },
+        "single": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "unanswerable": {
+          "total_count": 2,
+          "answerable_count": 0,
+          "hit_count": 0,
+          "average_recall": null,
+          "complete_count": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "D11-01",
+          "question": "P6 员工的出差等级是什么？",
+          "expected_ids": [
+            "employee-grade-02"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "employee-grade-02",
+            "employee-grade-03",
+            "employee-grade-01"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "employee-grade-02"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-02",
+          "question": "市内交通补贴包含高铁费用吗？",
+          "expected_ids": [
+            "transport-allowance-05"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "transport-allowance-05",
+            "approval-policy-03",
+            "approval-policy-01"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "transport-allowance-05"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-03",
+          "question": "入职满一年有几天年假？请病假要提供什么证明？",
+          "expected_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "leave-policy-03",
+            "leave-policy-01",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-04",
+          "question": "出差结束后多久要报销？提交超标差旅费用审批需要哪些材料？",
+          "expected_ids": [
+            "travel-policy-01",
+            "approval-policy-05"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "approval-policy-05",
+            "travel-policy-01",
+            "office-policy-04"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "approval-policy-05",
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-05",
+          "question": "P6 员工去上海出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "transport-allowance-03"
+          ],
+          "hit": true,
+          "recall": 0.3333333333333333,
+          "complete_hit": false,
+          "matched_ids": [
+            "transport-allowance-02"
+          ],
+          "missing_ids": [
+            "city-grade-01",
+            "employee-grade-02"
+          ]
+        },
+        {
+          "id": "D11-06",
+          "question": "P5 员工去长沙出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-01",
+            "city-grade-02",
+            "transport-allowance-03"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "transport-allowance-03"
+          ],
+          "hit": true,
+          "recall": 0.3333333333333333,
+          "complete_hit": false,
+          "matched_ids": [
+            "transport-allowance-03"
+          ],
+          "missing_ids": [
+            "city-grade-02",
+            "employee-grade-01"
+          ]
+        },
+        {
+          "id": "D11-07",
+          "question": "我是 P6 员工，去上海出差，一天市内交通费花了 130 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02",
+            "approval-policy-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02"
+          ],
+          "hit": true,
+          "recall": 0.25,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-02"
+          ],
+          "missing_ids": [
+            "city-grade-01",
+            "employee-grade-02",
+            "transport-allowance-02"
+          ]
+        },
+        {
+          "id": "D11-08",
+          "question": "P7 员工去成都出差，某天市内交通费为 140 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-03",
+            "city-grade-02",
+            "transport-allowance-01",
+            "approval-policy-01"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02"
+          ],
+          "hit": true,
+          "recall": 0.25,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-01"
+          ],
+          "missing_ids": [
+            "city-grade-02",
+            "employee-grade-03",
+            "transport-allowance-01"
+          ]
+        },
+        {
+          "id": "D11-09",
+          "question": "出差结束后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "travel-policy-01"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "travel-policy-01",
+            "office-policy-04",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-10",
+          "question": "购买办公用品后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "office-policy-04"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "office-policy-04",
+            "travel-policy-01",
+            "leave-policy-02"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "office-policy-04"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-11",
+          "question": "公司给员工的每日餐补是多少元？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "office-policy-03",
+            "office-policy-02",
+            "approval-policy-04"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-12",
+          "question": "公司每个月几号发放工资？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "leave-policy-01",
+            "transport-allowance-04",
+            "office-policy-03"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        }
+      ]
+    },
+    "hybrid_k6": {
+      "summary": {
+        "total_count": 12,
+        "answerable_count": 10,
+        "hit_count": 10,
+        "average_recall": 0.8333333333333334,
+        "complete_count": 6
+      },
+      "by_category": {
+        "contrast": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "independent": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "multi_hop": {
+          "total_count": 4,
+          "answerable_count": 4,
+          "hit_count": 4,
+          "average_recall": 0.5833333333333333,
+          "complete_count": 0
+        },
+        "single": {
+          "total_count": 2,
+          "answerable_count": 2,
+          "hit_count": 2,
+          "average_recall": 1.0,
+          "complete_count": 2
+        },
+        "unanswerable": {
+          "total_count": 2,
+          "answerable_count": 0,
+          "hit_count": 0,
+          "average_recall": null,
+          "complete_count": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "D11-01",
+          "question": "P6 员工的出差等级是什么？",
+          "expected_ids": [
+            "employee-grade-02"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "employee-grade-02",
+            "employee-grade-03",
+            "employee-grade-01",
+            "employee-grade-04",
+            "employee-grade-05",
+            "city-grade-04"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "employee-grade-02"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-02",
+          "question": "市内交通补贴包含高铁费用吗？",
+          "expected_ids": [
+            "transport-allowance-05"
+          ],
+          "category": "single",
+          "retrieved_ids": [
+            "transport-allowance-05",
+            "approval-policy-03",
+            "approval-policy-01",
+            "approval-policy-02",
+            "office-policy-02",
+            "office-policy-05"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "transport-allowance-05"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-03",
+          "question": "入职满一年有几天年假？请病假要提供什么证明？",
+          "expected_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "leave-policy-03",
+            "leave-policy-01",
+            "leave-policy-02",
+            "approval-policy-05",
+            "travel-policy-01",
+            "office-policy-04"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "leave-policy-01",
+            "leave-policy-03"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-04",
+          "question": "出差结束后多久要报销？提交超标差旅费用审批需要哪些材料？",
+          "expected_ids": [
+            "travel-policy-01",
+            "approval-policy-05"
+          ],
+          "category": "independent",
+          "retrieved_ids": [
+            "approval-policy-05",
+            "travel-policy-01",
+            "office-policy-04",
+            "office-policy-05",
+            "approval-policy-04",
+            "transport-allowance-04"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "approval-policy-05",
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-05",
+          "question": "P6 员工去上海出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "transport-allowance-03",
+            "employee-grade-02",
+            "office-policy-01",
+            "transport-allowance-04"
+          ],
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "complete_hit": false,
+          "matched_ids": [
+            "employee-grade-02",
+            "transport-allowance-02"
+          ],
+          "missing_ids": [
+            "city-grade-01"
+          ]
+        },
+        {
+          "id": "D11-06",
+          "question": "P5 员工去长沙出差，每天市内交通补贴是多少？",
+          "expected_ids": [
+            "employee-grade-01",
+            "city-grade-02",
+            "transport-allowance-03"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "transport-allowance-01",
+            "transport-allowance-02",
+            "transport-allowance-03",
+            "employee-grade-01",
+            "office-policy-01",
+            "transport-allowance-04"
+          ],
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "complete_hit": false,
+          "matched_ids": [
+            "employee-grade-01",
+            "transport-allowance-03"
+          ],
+          "missing_ids": [
+            "city-grade-02"
+          ]
+        },
+        {
+          "id": "D11-07",
+          "question": "我是 P6 员工，去上海出差，一天市内交通费花了 130 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-02",
+            "city-grade-01",
+            "transport-allowance-02",
+            "approval-policy-02"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02",
+            "transport-allowance-03",
+            "employee-grade-02",
+            "transport-allowance-01"
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-02",
+            "employee-grade-02"
+          ],
+          "missing_ids": [
+            "city-grade-01",
+            "transport-allowance-02"
+          ]
+        },
+        {
+          "id": "D11-08",
+          "question": "P7 员工去成都出差，某天市内交通费为 140 元，超标多少？超出部分由谁审批？",
+          "expected_ids": [
+            "employee-grade-03",
+            "city-grade-02",
+            "transport-allowance-01",
+            "approval-policy-01"
+          ],
+          "category": "multi_hop",
+          "retrieved_ids": [
+            "approval-policy-01",
+            "approval-policy-03",
+            "approval-policy-02",
+            "approval-policy-05",
+            "transport-allowance-03",
+            "employee-grade-03"
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "complete_hit": false,
+          "matched_ids": [
+            "approval-policy-01",
+            "employee-grade-03"
+          ],
+          "missing_ids": [
+            "city-grade-02",
+            "transport-allowance-01"
+          ]
+        },
+        {
+          "id": "D11-09",
+          "question": "出差结束后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "travel-policy-01"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "travel-policy-01",
+            "office-policy-04",
+            "leave-policy-02",
+            "approval-policy-05",
+            "transport-allowance-04",
+            "office-policy-05"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "travel-policy-01"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-10",
+          "question": "购买办公用品后，最晚几天内提交报销申请？",
+          "expected_ids": [
+            "office-policy-04"
+          ],
+          "category": "contrast",
+          "retrieved_ids": [
+            "office-policy-04",
+            "travel-policy-01",
+            "leave-policy-02",
+            "office-policy-05",
+            "office-policy-02",
+            "approval-policy-05"
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "complete_hit": true,
+          "matched_ids": [
+            "office-policy-04"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-11",
+          "question": "公司给员工的每日餐补是多少元？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "office-policy-03",
+            "office-policy-02",
+            "approval-policy-04",
+            "office-policy-01",
+            "city-grade-01",
+            "transport-allowance-01"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "D11-12",
+          "question": "公司每个月几号发放工资？",
+          "expected_ids": [],
+          "category": "unanswerable",
+          "retrieved_ids": [
+            "leave-policy-01",
+            "transport-allowance-04",
+            "office-policy-03",
+            "city-grade-01",
+            "office-policy-04",
+            "city-grade-02"
+          ],
+          "hit": null,
+          "recall": null,
+          "complete_hit": null,
+          "matched_ids": [],
+          "missing_ids": []
+        }
+      ]
+    }
+  }
+}
