@@ -1,0 +1,46 @@
+[
+  {
+    "scenario": "完整证据",
+    "question": "单程飞行5小时可以坐什么舱位？一线城市住宿每晚标准是多少？",
+    "provided_ids": [
+      "travel-policy-02",
+      "travel-policy-03"
+    ],
+    "expected_citations": [
+      "travel-policy-02",
+      "travel-policy-03"
+    ],
+    "answer": "单程飞行时间超过4小时可乘坐飞机经济舱；一线城市住宿标准为每晚500元。",
+    "citations": [
+      "travel-policy-02",
+      "travel-policy-03"
+    ],
+    "citation_match": true
+  },
+  {
+    "scenario": "部分证据",
+    "question": "单程飞行5小时可以坐什么舱位？一线城市住宿每晚标准是多少？",
+    "provided_ids": [
+      "travel-policy-02"
+    ],
+    "expected_citations": [
+      "travel-policy-02"
+    ],
+    "answer": "单程飞行时间超过4小时可乘坐飞机经济舱。当前制度资料中找不到一线城市住宿每晚标准的依据。",
+    "citations": [
+      "travel-policy-02"
+    ],
+    "citation_match": true
+  },
+  {
+    "scenario": "无关证据",
+    "question": "单程飞行5小时可以坐什么舱位？一线城市住宿每晚标准是多少？",
+    "provided_ids": [
+      "leave-policy-01"
+    ],
+    "expected_citations": [],
+    "answer": "当前制度资料中找不到可引用的依据。",
+    "citations": [],
+    "citation_match": true
+  }
+]

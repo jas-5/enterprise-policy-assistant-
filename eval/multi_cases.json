@@ -1,0 +1,26 @@
+[
+    {
+        "id": "D10-01",
+        "question": "单程飞行5小时可以坐什么舱位？一线城市住宿每晚标准是多少？",
+        "expected_ids": [
+            "travel-policy-02",
+            "travel-policy-03"
+        ]
+    },
+    {
+        "id": "D10-02",
+        "question": "入职满一年有几天年假？请假要提前多久申请？",
+        "expected_ids": [
+            "leave-policy-01",
+            "leave-policy-02"
+        ]
+    },
+    {
+        "id": "D10-03",
+        "question": "出差结束后几天内要报销？其他城市住宿每晚标准是多少？",
+        "expected_ids": [
+            "travel-policy-01",
+            "travel-policy-03"
+        ]
+    }
+]
